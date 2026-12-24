@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Study Helper</title>
+
+<h1>Study Helper</h1>
+<input id="topic" placeholder="e.g. recursion" size="40">
+<button id="btn">Explain</button>
+<div id="out" style="white-space: pre-wrap; margin-top: 16px"></div>
+
+<script>
+  const btn = document.getElementById("btn");
+  const out = document.getElementById("out");
+
+  btn.onclick = async () => {
+    btn.disabled = true;
+    out.textContent = "Thinking...";
+    try {
+      const res = await fetch("/api/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topic: document.getElementById("topic").value }),
+      });
+      const data = await res.json();
+      out.textContent = data.answer ?? data.error;
+    } catch {
+      out.textContent = "Couldn't reach the server.";
+    }
+    btn.disabled = false;
+  };
+</script>
