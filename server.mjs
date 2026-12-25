@@ -16,8 +16,10 @@ app.post("/api/explain", async (req, res) => {
   try {
     const interaction = await ai.interactions.create({
       model: "gemini-3.5-flash-lite",
-      system_instruction:
-        "You are a study tutor. Explain simply, give one example, then ask one check question.",
+            system_instruction:
+        req.body.mode === "quiz"
+          ? "Write 5 multiple-choice questions on the topic. Put all the answers at the very end."
+          : "You are a study tutor. Explain simply, give one example, then ask one check question.",
       input: topic,
     });
     res.json({ answer: interaction.output_text });
